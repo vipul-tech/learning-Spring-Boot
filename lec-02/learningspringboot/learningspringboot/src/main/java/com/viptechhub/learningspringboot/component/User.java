@@ -17,6 +17,7 @@ public class User {
 		super();
 		this.username = username;
 		this.email = email;
+		System.out.println("User bean");
 	}
 	
 //	So when we don't provide any constructor, then Spring boot will internally call new User() 

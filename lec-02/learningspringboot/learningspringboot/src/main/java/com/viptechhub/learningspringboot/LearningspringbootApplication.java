@@ -9,7 +9,7 @@ public class LearningspringbootApplication {
 
 	public static void main(String[] args) {
 		ConfigurableApplicationContext context = SpringApplication.run(LearningspringbootApplication.class, args);
-		context.close();
+//		context.close();
 	}
 
 }

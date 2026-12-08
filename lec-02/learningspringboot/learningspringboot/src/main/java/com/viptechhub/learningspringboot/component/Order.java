@@ -9,8 +9,11 @@ import jakarta.annotation.PreDestroy;
 @Component
 public class Order {
 	
-	@Autowired
+//	Field Injection
+//	@Autowired
 	Product product;
+	
+	User user;
 	
 	@PostConstruct
 	public void initialize() {
@@ -22,8 +25,24 @@ public class Order {
 		System.out.println("Bean is about to destroy, in PreDestroy() method.");
 	}
 	
-	public Order() {
-		System.out.println("Initializing User");
+//	Constructor Injection, @Autowired annotation is not mandatory when only one constructor is present otherwise yes
+	@Autowired
+	public Order(Product product) {
+		this.product = product;
+		System.out.println("Initializing Order");
+	}
+	
+//	@Autowired
+	public Order(User user) {
+		this.user = user;
+		System.out.println("Initializing Order");
+	}
+	
+//	Setter Injection
+//	@Autowired
+	public void setProductDependency(Product product) {
+		this.product = product;
+		System.out.println("Setter Injection");
 	}
 
 }
