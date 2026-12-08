@@ -1,6 +1,10 @@
 package com.viptechhub.learningspringboot.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class StudentResponseDTO {
+	
+	@JsonProperty("student_id")
 	int id;
 	String name;
 	String email;

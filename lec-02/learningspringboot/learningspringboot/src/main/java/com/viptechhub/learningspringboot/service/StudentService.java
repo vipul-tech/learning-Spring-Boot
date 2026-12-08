@@ -67,4 +67,16 @@ public class StudentService {
 		
 	}
 
+	public StudentResponseDTO getStudentByName(String name) {
+		Student student = repository.getByName(name);
+
+		StudentResponseDTO studentResponseDTO = new StudentResponseDTO();
+		
+		studentResponseDTO.setId(student.getId());
+		studentResponseDTO.setName(student.getName());
+		studentResponseDTO.setEmail(student.getEmail());
+		
+		return studentResponseDTO;
+	}
+
 }

@@ -8,4 +8,6 @@ import com.viptechhub.learningspringboot.entity.Student;
 @Repository
 public interface StudentRepository extends JpaRepository<Student, Long>{
 
+	Student getByName(String name);
+
 }
