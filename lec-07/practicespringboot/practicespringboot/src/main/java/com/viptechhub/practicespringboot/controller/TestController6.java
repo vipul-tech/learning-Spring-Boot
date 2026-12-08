@@ -14,7 +14,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
-@RestController
+//@RestController
 @Scope(value = "session")
 @RequestMapping(value = "/api/")
 public class TestController6 {
