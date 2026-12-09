@@ -3,7 +3,7 @@ package com.viptechhub.practicespringboot.component;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 @ConditionalOnProperty(
     prefix = "nosqlconnection",
     value = "enabled",

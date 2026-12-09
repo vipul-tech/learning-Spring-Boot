@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 
 import jakarta.annotation.PostConstruct;
 
-@Component
+//@Component
 public class DBConnection {
 
     @Autowired(required = false)

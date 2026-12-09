@@ -8,7 +8,7 @@ import com.viptechhub.practicespringboot.component.OfflineOrder;
 import com.viptechhub.practicespringboot.component.OnlineOrder;
 import com.viptechhub.practicespringboot.component.Order;
 
-@Configuration
+//@Configuration
 public class AppConfig {
 	
 	@Bean
