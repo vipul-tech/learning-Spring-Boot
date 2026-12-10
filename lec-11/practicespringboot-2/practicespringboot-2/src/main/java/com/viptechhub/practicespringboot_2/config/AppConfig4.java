@@ -11,7 +11,7 @@ import org.springframework.scheduling.annotation.AsyncConfigurer;
 
 import com.viptechhub.practicespringboot_2.config.AppConfig3.CustomThreadFactory;
 
-@Configuration
+//@Configuration
 public class AppConfig4 implements AsyncConfigurer{
 	
 	private ThreadPoolExecutor poolExecutor;

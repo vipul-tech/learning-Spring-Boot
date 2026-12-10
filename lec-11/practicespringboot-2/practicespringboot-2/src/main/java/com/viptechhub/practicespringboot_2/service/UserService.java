@@ -3,7 +3,7 @@ package com.viptechhub.practicespringboot_2.service;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 public class UserService {
 
 	@Async	//or

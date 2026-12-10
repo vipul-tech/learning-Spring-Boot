@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.viptechhub.practicespringboot_2.service.UserService;
 
-@RestController
+//@RestController
 @RequestMapping("/api")
 public class UserController {
 	
