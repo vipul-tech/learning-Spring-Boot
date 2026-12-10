@@ -3,7 +3,7 @@ package com.viptechhub.practicespringboot_2.propagation;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-@Component
+//@Component
 public class UserRunner2 implements CommandLineRunner{
 	
 	private final UserServicePropagation userServicePropagation;
