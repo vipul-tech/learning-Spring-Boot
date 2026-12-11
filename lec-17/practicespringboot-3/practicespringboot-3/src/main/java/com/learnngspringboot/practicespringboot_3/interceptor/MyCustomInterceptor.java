@@ -13,18 +13,18 @@ public class MyCustomInterceptor implements HandlerInterceptor {
 	
 	@Override
 	public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception{
-		System.out.println("inside pre handle method");
+		System.out.println("inside pre handle method : MyCustomInterceptor");
 		return true;
 	}
 	
 	@Override
 	public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable ModelAndView modelAndView) throws Exception {
-		System.out.println("inside post handle method");
+		System.out.println("inside post handle method : MyCustomInterceptor");
 	}
 	
 	@Override
 	public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, @Nullable Exception ex) throws Exception {
-		System.out.println("inside after completion method");
+		System.out.println("inside after completion method : MyCustomInterceptor");
 	}
 
 }
