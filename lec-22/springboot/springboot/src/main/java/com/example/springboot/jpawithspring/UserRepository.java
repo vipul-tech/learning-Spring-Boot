@@ -1,4 +1,4 @@
-package com.example.springboot.jpa;
+package com.example.springboot.jpawithspring;
 
 import org.springframework.stereotype.Repository;
 

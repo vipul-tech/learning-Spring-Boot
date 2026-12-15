@@ -1,11 +1,8 @@
-package com.example.springboot.jpa;
+package com.example.springboot.jpahibernateormwithoutspring;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Properties;
 
 import javax.sql.DataSource;
-
-import jakarta.persistence.EntityManagerFactory;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -14,39 +11,47 @@ import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.annotation.EnableTransactionManagement;
+
+import jakarta.persistence.EntityManagerFactory;
 
 @Configuration
+@EnableTransactionManagement
 public class AppConfig {
 
-    // Database Configuration    
     @Bean
-	public DataSource dataSource() {
-		DriverManagerDataSource dataSource = new DriverManagerDataSource();
-		dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
-		dataSource.setUrl("jdbc:mysql://localhost:3306/learnspringboot");
-		dataSource.setUsername("root");
-		dataSource.setPassword("root");
-		return dataSource;
-	}
+    public DataSource dataSource() {
 
+        DriverManagerDataSource ds = new DriverManagerDataSource();
 
-    // JPA and Hibernate Configuration
+        ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        ds.setUrl("jdbc:mysql://localhost:3306/learnspringboot");
+        ds.setUsername("root");
+        ds.setPassword("root");
+
+        return ds;
+    }
+
     @Bean
     public LocalContainerEntityManagerFactoryBean entityManagerFactory(DataSource dataSource) {
+
         LocalContainerEntityManagerFactoryBean factory = new LocalContainerEntityManagerFactoryBean();
+
         factory.setDataSource(dataSource);
-        factory.setPackagesToScan("com.example.springboot.jpa");
+        factory.setPackagesToScan("com.example.springboot.jpahibernateormwithoutspring");
         factory.setJpaVendorAdapter(new HibernateJpaVendorAdapter());
-        Map<String, Object> properties = new HashMap<>();
+
+        Properties properties = new Properties();
         properties.put("hibernate.hbm2ddl.auto", "update");
         properties.put("hibernate.show_sql", "true");
-        factory.setJpaPropertyMap(properties);
+
+        factory.setJpaProperties(properties);
+
         return factory;
     }
 
-    // Transaction Manager Configuration
     @Bean
-    public PlatformTransactionManager transactionManager(EntityManagerFactory entityManagerFactory) {
-        return new JpaTransactionManager(entityManagerFactory);
+    public PlatformTransactionManager transactionManager(EntityManagerFactory emf) {
+        return new JpaTransactionManager(emf);
     }
 }
