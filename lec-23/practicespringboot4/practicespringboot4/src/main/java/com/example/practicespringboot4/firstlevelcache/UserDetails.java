@@ -1,5 +1,8 @@
 package com.example.practicespringboot4.firstlevelcache;
 
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -8,6 +11,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "userdetail")
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE, region = "userDetailsCache")
 public class UserDetails {
 	
 	@Id

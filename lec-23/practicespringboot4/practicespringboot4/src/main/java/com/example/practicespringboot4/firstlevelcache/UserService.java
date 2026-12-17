@@ -18,4 +18,15 @@ public class UserService {
 	public UserDetails getUser(Long id) {
 		return repository.findById(id).get();
 	}
+
+	public UserDetails saveUser2(UserDetails user) {
+		return repository.save(user);
+	}
+
+	public UserDetails updateUser(Long id, UserDetails user) {
+		UserDetails existingUser = repository.findById(id).get();
+		existingUser.setName(user.getName());
+		existingUser.setEmail(user.getEmail());
+		return repository.save(existingUser);
+	}
 }
